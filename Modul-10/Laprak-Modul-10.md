@@ -704,7 +704,7 @@ kode
 penjelasan
 
 ### 3. Print tree secara pre-order dan post-order.
-![Screenshot Ilustrasi Tree]()
+![Screenshot Ilustrasi Tree](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-10/Unguided/Ilustrasi-Tree-Nomor-3.png?raw=true)
 ```C++
 kode
 ```
