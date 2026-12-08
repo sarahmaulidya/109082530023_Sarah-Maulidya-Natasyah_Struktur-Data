@@ -2,30 +2,38 @@
 <p align="center">Sarah Maulidya Natasyah - 109082530023</p>
 
 ## Dasar Teori
-### A.  <br/>
+### A. Rekursif <br/>
+Rekursif adalah cara menyelesaikan masalah dengan fungsi yang memanggil dirinya sendiri untuk bagian masalah yang lebih kecil [1][2]. Fungsi rekursif harus punya kondisi khusus yang menghentikan pemanggilan, dan pemanggilan diri sendiri yang dijalankan selama kondisi khusus belum terpenuhi [1]. Penulisannya biasanya lebih singkat, tetapi memerlukan memori dan waktu lebih banyak untuk menyimpan activation record [1].
 
-#### 1. 
-#### 2. 
-#### 3. 
+### B. Pengertian Tree <br/>
+Tree adalah struktur data non-linear yang digambarkan sebagai graph terhubung tanpa sirkuit [1]. Tree hanya punya satu node tanpa pendahulu yang disebut akar (root), dan semua node lainnya hanya punya satu pendahulu [1]. Beberapa istilah pada tree [1]:
 
-### B.  <br/>
-#### 1. 
-#### 2. 
-#### 3. 
-#### 4. 
-##### a. 
-##### b. 
+- Parent dan child: node yang berada langsung di atas dan di bawah suatu node.
+- Sibling: node yang punya parent yang sama.
+- Degree: jumlah anak pada sebuah node.
+- Leaf: node yang tidak punya anak.
+- Height: jumlah node pada cabang terpanjang di tree.
 
-### C.
+### C. Binary Tree<br/>
+Binary tree adalah tree yang setiap node-nya punya paling banyak dua anak [1]. Jenis-jenisnya:
+- Complete binary tree: setiap level terisi penuh, kecuali mungkin level terakhir yang diisi dari kiri [2]. Jika indeks dimulai dari 1, untuk node di indeks K, anak kirinya di 2K, anak kanannya di 2K + 1, dan parent-nya di ⌊K/2⌋ [2].
+- Extended binary tree: setiap node punya tepat 0 atau 2 anak [1].
+- Binary Search Tree (BST): semua nilai di subtree kiri lebih kecil dari node, dan semua nilai di subtree kanan lebih besar [1][2].
+- AVL tree: BST dengan selisih tinggi subtree kiri dan kanan paling besar 1 [1].
+- Heap: complete binary tree yang pada min heap parent-nya lebih kecil dari anaknya, dan pada max heap lebih besar [1].
 
-### D. 
+### D. Operasi dalam Binary Search Tree <br/>
+- Insert: jika nilai lebih kecil dari node saat ini, dimasukkan ke left subtree, jika lebih besar ke right subtree [1].
+- Search: dimulai dari root, nilai yang dicari dibandingkan dengan node saat ini lalu pindah ke anak kiri atau kanan, sampai ketemu atau pointer bernilai Nil [1].
+- Delete: node daun langsung dihapus. Node dengan satu anak digantikan oleh anaknya. Node dengan dua anak diganti dengan nilai terbesar di left subtree atau nilai terkecil di right subtree [1].
+- Most-left dan most-right: node paling kiri adalah nilai terkecil, dan node paling kanan adalah nilai terbesar pada BST [1].
+### E. Traversal pada Binary Tree <br/>
+Traversal adalah proses mengunjungi seluruh node pada tree. Dengan root R, subtree kiri T1, dan subtree kanan T2, urutannya [1]:
+- Pre-order: R, T1, T2.
+- In-order: T1, R, T2.
+- Post-order: T1, T2, R.
 
-### E. 
-#### 1. 
-#### 2. 
-##### a. 
-##### b. 
-##### c. 
+Pada BST, traversal in-order menghasilkan data yang terurut naik [2].
 
 ## Guided
 ### 1. Rekursif
@@ -73,6 +81,7 @@ int main() {
 }
 ```
 Program ini menggunakan fungsi rekursif untuk menghitung perpangkatan 2 berdasarkan nilai x yang dimasukkan pengguna. Fungsi `pangkat_2` memiliki kondisi dasar ketika x bernilai 0, yaitu menghasilkan 1. Jika x lebih dari 0, fungsi akan memanggil dirinya sendiri dengan nilai x dikurangi 1 hingga mencapai kondisi dasar. Hasil akhirnya ditampilkan sebagai nilai 2 pangkat x, sedangkan input negatif akan ditolak.
+
 ### 2. Tree
 #### a. File bst.h 
 ```C++
@@ -597,7 +606,7 @@ int main()
     return 0;
 }
 ```
-Program ini menggunakan struktur data Binary Search Tree (BST) untuk menyimpan dan mengelola data angka. Fungsi `insertNode()` digunakan untuk menambahkan node sesuai aturan BST, yaitu nilai lebih kecil ditempatkan di kiri dan nilai lebih besar di kanan. Fungsi `searchByData()` digunakan untuk mencari data dan menampilkan hubungan node seperti parent, sibling, dan child. Selain itu, terdapat fungsi `preOrder()`, `inOrder()`, dan `postOrder()` untuk menampilkan isi tree, serta `deleteNode()` untuk menghapus data. Program juga menyediakan fungsi `size()` dan `height()` untuk menghitung jumlah dan tinggi tree, serta `mostLeft()` dan `mostRight()` untuk mencari nilai terkecil dan terbesar. Semua fungsi tersebut dijalankan melalui menu pilihan pada `main.cpp`.
+Program ini menggunakan Binary Search Tree untuk mengelola data angka. `insertNode()` menaruh nilai lebih kecil di kiri dan lebih besar di kanan. `searchByData()` mencari data sekaligus menampilkan parent, sibling, dan child-nya. `preOrder()`, `inOrder()`, dan `postOrder()` menampilkan isi tree dengan urutan kunjungan berbeda. `deleteNode()` menangani empat kasus, yaitu leaf langsung dihapus, node yang hanya punya anak kanan digantikan anak kanannya, node yang hanya punya anak kiri digantikan anak kirinya, dan node dengan dua anak nilainya diganti dengan nilai successor lalu successor itu dihapus. `size()` menghitung jumlah node, `height()` menghitung tinggi dalam jumlah edge, `mostLeft()` dan `mostRight()` mencari nilai terkecil dan terbesar, dan `deleteTree()` menghapus seluruh node.
 
 ## Unguided 
 
@@ -613,7 +622,7 @@ Type Node: <
 procedure insertNode( input/output root : address,
     input x : infotype )
 function findNode( x : infotype, root : address )→address
-procedure printInorder( input root : address )
+procedure InOrder( input root : address )
 ```
 Buatlah implementasi ADT Binary Search Tree pada file “bstree.cpp” dan cobalah hasil implementasi ADT pada file “main.cpp”
 ```C++
@@ -643,19 +652,98 @@ Hello world!
 Process returned 0 (0x0) execution time : 0.017 s
 Press any key to continue.
 ```
-
+#### a. File bstree.h
 ```C++
-kode
+#ifndef BSTREE_H_INCLUDED
+#define BSTREE_H_INCLUDED
+#define Nil NULL
+
+#include <iostream>
+using namespace std;
+
+typedef int infotype;
+typedef struct Node *address;
+
+struct Node {
+    infotype info;
+    address left;
+    address right;
+};
+
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void InOrder(address root);
+
+#endif
+```
+#### b. File bstree.cpp
+```C++
+#include "bstree.h"
+
+address alokasi(infotype x) {
+    address p = new Node;
+    p->info = x;
+    p->left = Nil;
+    p->right = Nil;
+    return p;
+}
+
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
+    }
+}
+
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    }
+    if (x < root->info) {
+        return findNode(x, root->left);
+    }
+    return findNode(x, root->right);
+}
+
+void InOrder(address root) {
+    if (root != Nil) {
+        InOrder(root->left);
+        cout << root->info << " - ";
+        InOrder(root->right);
+    }
+}
+```
+#### c. File main.cpp
+```C++
+#include <iostream>
+#include "bstree.h"
+using namespace std;
+
+int main() {
+    cout << "Hello World" << endl;
+    address root = Nil;
+    insertNode(root, 1);
+    insertNode(root, 2);
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 5);
+    insertNode(root, 3);
+    insertNode(root, 6);
+    insertNode(root, 7);
+    InOrder(root);
+    return 0;
+}
 ```
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1.1]()
+![Screenshot Output Unguided 1]()
 
-##### Output 2
-![Screenshot Output Unguided 1.2]()
-
-penjelasan
+Program ini membuat ADT Binary Search Tree dengan linked list. `alokasi` membuat node baru dengan `left` dan `right` bernilai `Nil`. `insertNode` berjalan rekursif yaitu jika root masih `Nil`, node baru ditaruh di situ, jika nilainya lebih kecil lanjut ke `left`, dan jika lebih besar lanjut ke `right`. Nilai yang sama diabaikan. `findNode` mencari dengan aturan yang sama dan mengembalikan alamat node, atau `Nil` jika tidak ada. `InOrder` mencetak `left`, node, lalu `right` sehingga hasilnya terurut naik. Dari data 1, 2, 6, 4, 5, 3, 6, 7, angka 6 yang kedua tidak masuk, jadi tree berisi 7 node dan outputnya 1 - 2 - 3 - 4 - 5 - 6 - 7.
 
 ### 2. Buatlah fungsi untuk menghitung jumlah node dengan fungsi berikut.
 ➢ fungsi hitungJumlahNode( root:address ) : integer
@@ -692,33 +780,286 @@ kedalaman : 5
 jumlah node : 7
 total : 28
 ```
-
+#### a. File bstree.h
 ```C++
-kode
+#ifndef BSTREE_H_INCLUDED
+#define BSTREE_H_INCLUDED
+#define Nil NULL
+
+#include <iostream>
+using namespace std;
+
+typedef int infotype;
+typedef struct Node *address;
+
+struct Node {
+    infotype info;
+    address left;
+    address right;
+};
+
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void InOrder(address root);
+int hitungNode(address root);
+int hitungTotal(address root, int start);
+int hitungKedalaman(address root, int start);
+
+#endif
+```
+#### b. File bstree.cpp
+```C++
+#include "bstree.h"
+
+address alokasi(infotype x) {
+    address p = new Node;
+    p->info = x;
+    p->left = Nil;
+    p->right = Nil;
+    return p;
+}
+
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
+    }
+}
+
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    }
+    if (x < root->info) {
+        return findNode(x, root->left);
+    }
+    return findNode(x, root->right);
+}
+
+void InOrder(address root) {
+    if (root != Nil) {
+        InOrder(root->left);
+        cout << root->info << " - ";
+        InOrder(root->right);
+    }
+}
+
+int hitungNode(address root) {
+    if (root == Nil) {
+        return 0;
+    }
+    return 1 + hitungNode(root->left) + hitungNode(root->right);
+}
+
+int hitungTotal(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    start = start + root->info;
+    start = hitungTotal(root->left, start);
+    return hitungTotal(root->right, start);
+}
+
+int hitungKedalaman(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    int kiri = hitungKedalaman(root->left, start + 1);
+    int kanan = hitungKedalaman(root->right, start + 1);
+    if (kiri > kanan) {
+        return kiri;
+    }
+    return kanan;
+}
+```
+#### c. File main.cpp
+```C++
+#include <iostream>
+#include "bstree.h"
+using namespace std;
+
+int main() {
+    cout << "Hello World" << endl;
+    address root = Nil;
+    insertNode(root, 1);
+    insertNode(root, 2);
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 5);
+    insertNode(root, 3);
+    insertNode(root, 6);
+    insertNode(root, 7);
+    InOrder(root);
+    cout << "\n";
+    cout << "kedalaman : " << hitungKedalaman(root, 0) << endl;
+    cout << "jumlah node : " << hitungNode(root) << endl;
+    cout << "total : " << hitungTotal(root, 0) << endl;
+    return 0;
+}
 ```
 ### Output Unguided 2 :
 
 ##### Output 1
 ![Screenshot Output Unguided 2.1]()
 
-penjelasan
+Program ini menambahkan tiga fungsi rekursif pada ADT dari soal 1. `hitungNode` mengembalikan 0 jika root `Nil`, selain itu 1 ditambah jumlah node di `left` dan `right`. `hitungTotal` menambahkan info node ke `start`, lalu meneruskannya ke `left` dan `right`. `hitungKedalaman` menambah `start` setiap turun level lalu mengambil nilai terbesar dari kiri dan kanan, sehingga yang dihitung adalah jumlah node pada jalur terpanjang. Hasilnya kedalaman 5 (jalur 1, 2, 6, 4, 3), jumlah node 7, dan total 28 karena angka 6 yang kedua tidak masuk tree. Kedalaman ini beda dengan `height` pada guided yang menghitung edge, yang hasilnya 4 untuk tree yang sama.
 
 ### 3. Print tree secara pre-order dan post-order.
 ![Screenshot Ilustrasi Tree](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-10/Unguided/Ilustrasi-Tree-Nomor-3.png?raw=true)
+#### a. File bstree.h
 ```C++
-kode
+#ifndef BSTREE_H_INCLUDED
+#define BSTREE_H_INCLUDED
+#define Nil NULL
+
+#include <iostream>
+using namespace std;
+
+typedef int infotype;
+typedef struct Node *address;
+
+struct Node {
+    infotype info;
+    address left;
+    address right;
+};
+
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void InOrder(address root);
+int hitungNode(address root);
+int hitungTotal(address root, int start);
+int hitungKedalaman(address root, int start);
+void printPreorder(address root);
+void printPostorder(address root);
+
+#endif
+```
+#### b. File bstree.cpp
+```C++
+#include "bstree.h"
+
+address alokasi(infotype x) {
+    address p = new Node;
+    p->info = x;
+    p->left = Nil;
+    p->right = Nil;
+    return p;
+}
+
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
+    }
+}
+
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    }
+    if (x < root->info) {
+        return findNode(x, root->left);
+    }
+    return findNode(x, root->right);
+}
+
+void InOrder(address root) {
+    if (root != Nil) {
+        InOrder(root->left);
+        cout << root->info << " - ";
+        InOrder(root->right);
+    }
+}
+
+int hitungNode(address root) {
+    if (root == Nil) {
+        return 0;
+    }
+    return 1 + hitungNode(root->left) + hitungNode(root->right);
+}
+
+int hitungTotal(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    start = start + root->info;
+    start = hitungTotal(root->left, start);
+    return hitungTotal(root->right, start);
+}
+
+int hitungKedalaman(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    int kiri = hitungKedalaman(root->left, start + 1);
+    int kanan = hitungKedalaman(root->right, start + 1);
+    if (kiri > kanan) {
+        return kiri;
+    }
+    return kanan;
+}
+
+void printPreorder(address root) {
+    if (root != Nil) {
+        cout << root->info << " - ";
+        printPreorder(root->left);
+        printPreorder(root->right);
+    }
+}
+
+void printPostorder(address root) {
+    if (root != Nil) {
+        printPostorder(root->left);
+        printPostorder(root->right);
+        cout << root->info << " - ";
+    }
+}
+```
+#### c. File main.cpp
+```C++
+#include <iostream>
+#include "bstree.h"
+using namespace std;
+
+int main() {
+    cout << "Hello World" << endl;
+    address root = Nil;
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 7);
+    insertNode(root, 2);
+    insertNode(root, 5);
+    insertNode(root, 1);
+    insertNode(root, 3);
+
+    cout << "Pre-order  : ";
+    printPreorder(root);
+    cout << endl;
+    cout << "Post-order : ";
+    printPostorder(root);
+    cout << endl;
+    return 0;
+}
 ```
 ### Output Unguided 3 :
 
 ##### Output 1
-![Screenshot Output Unguided 3.1]()
-![Screenshot Output Unguided 3.1]()
+![Screenshot Output Unguided 3]()
 
-penjelasan
+Program ini menambahkan `printPreorder` dan `printPostorder` yang sama-sama rekursif dan hanya beda urutan mencetak. Pre-order mencetak node, lalu `left`, lalu `right`. Post-order mencetak `left`, lalu `right`, baru node. Tree dari data 6, 4, 7, 2, 5, 1, 3 sama dengan Gambar 10-18. Pre-order menghasilkan 6 - 4 - 2 - 1 - 3 - 5 - 7, dan post-order menghasilkan 1 - 3 - 2 - 5 - 4 - 7 - 6 karena root dicetak paling akhir.
 
 ## Kesimpulan
-kesimpulan
+Dari praktikum ini dapat disimpulkan bahwa Binary Search Tree menyimpan data dengan aturan nilai lebih kecil di left dan nilai lebih besar di right, sehingga hasil traversal in-order selalu terurut naik. Operasi pada tree seperti insert, pencarian, hitung jumlah node, total info, kedalaman, dan traversal dapat dibuat secara rekursif karena setiap subtree juga merupakan tree. Tiga jenis traversal (pre-order, in-order, post-order) hanya berbeda pada urutan mencetak node terhadap kedua anaknya.
 
 ## Referensi
-[1] Tim Asisten Praktikum. (t.t.). Modul 2: Pengenalan Bahasa C++ (Bagian Kedua). Telkom University. 
-<br>[2] Indahyanti, Uce., & Rahmawati Yunianita. (2020). Buku Ajar Algoritma Dan Pemrograman Dalam Bahasa C++. Sidoarjo: Umsida Press. Diakses melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
+[1] Informatics Lab, "Modul 10: Tree (Bagian Pertama)," in Modul Praktikum Struktur Data. Bandung, Indonesia: Fakultas Informatika, Telkom University, n.d., pp. 77-89.
+<br>[2] M. T. Goodrich, R. Tamassia, and D. M. Mount, Data Structures and Algorithms in C++, 2nd ed. Hoboken, NJ, USA: Wiley, 2011.
