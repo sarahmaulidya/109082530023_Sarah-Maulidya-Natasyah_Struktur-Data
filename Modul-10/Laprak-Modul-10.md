@@ -741,7 +741,7 @@ int main() {
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1]()
+![Screenshot Output Unguided 1](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-10/Screenshot_Output/Output-Unguided-1.png?raw=true)
 
 Program ini membuat ADT Binary Search Tree dengan linked list. `alokasi` membuat node baru dengan `left` dan `right` bernilai `Nil`. `insertNode` berjalan rekursif yaitu jika root masih `Nil`, node baru ditaruh di situ, jika nilainya lebih kecil lanjut ke `left`, dan jika lebih besar lanjut ke `right`. Nilai yang sama diabaikan. `findNode` mencari dengan aturan yang sama dan mengembalikan alamat node, atau `Nil` jika tidak ada. `InOrder` mencetak `left`, node, lalu `right` sehingga hasilnya terurut naik. Dari data 1, 2, 6, 4, 5, 3, 6, 7, angka 6 yang kedua tidak masuk, jadi tree berisi 7 node dan outputnya 1 - 2 - 3 - 4 - 5 - 6 - 7.
 
@@ -904,7 +904,7 @@ int main() {
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2.1]()
+![Screenshot Output Unguided 2](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-10/Screenshot_Output/Output-Unguided-2.png?raw=true)
 
 Program ini menambahkan tiga fungsi rekursif pada ADT dari soal 1. `hitungNode` mengembalikan 0 jika root `Nil`, selain itu 1 ditambah jumlah node di `left` dan `right`. `hitungTotal` menambahkan info node ke `start`, lalu meneruskannya ke `left` dan `right`. `hitungKedalaman` menambah `start` setiap turun level lalu mengambil nilai terbesar dari kiri dan kanan, sehingga yang dihitung adalah jumlah node pada jalur terpanjang. Hasilnya kedalaman 5 (jalur 1, 2, 6, 4, 3), jumlah node 7, dan total 28 karena angka 6 yang kedua tidak masuk tree. Kedalaman ini beda dengan `height` pada guided yang menghitung edge, yang hasilnya 4 untuk tree yang sama.
 
@@ -1053,7 +1053,7 @@ int main() {
 ### Output Unguided 3 :
 
 ##### Output 1
-![Screenshot Output Unguided 3]()
+![Screenshot Output Unguided 3](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-10/Screenshot_Output/Output-Unguided-3.png?raw=true)
 
 Program ini menambahkan `printPreorder` dan `printPostorder` yang sama-sama rekursif dan hanya beda urutan mencetak. Pre-order mencetak node, lalu `left`, lalu `right`. Post-order mencetak `left`, lalu `right`, baru node. Tree dari data 6, 4, 7, 2, 5, 1, 3 sama dengan Gambar 10-18. Pre-order menghasilkan 6 - 4 - 2 - 1 - 3 - 5 - 7, dan post-order menghasilkan 1 - 3 - 2 - 5 - 4 - 7 - 6 karena root dicetak paling akhir.
 
