@@ -2,11 +2,12 @@
 <p align="center">Sarah Maulidya Natasyah - 109082530023</p>
 
 ## Dasar Teori
-### A. Pengertian Multi Linked List <br/>
-Multi linked list adalah kumpulan list yang berbeda tetapi saling berhubungan [1][2]. Setiap elemen pada multi linked list bisa membentuk list sendiri, jadi biasanya ada list induk dan list anak [1]. Elemen pada list induk menunjuk ke satu list anak miliknya, sehingga satu elemen induk punya kumpulan anak sendiri yang terpisah dari anak elemen induk lain [1]. Pada contoh di modul, list induknya adalah list pegawai dan list anaknya adalah list anak dari tiap pegawai [1]. List induk dan list anak pada contoh tersebut sama-sama berbentuk doubly linked list, yaitu tiap elemen punya pointer next dan prev [1][3].
+### A. Pengertian Multi Linked List
+Multi linked list adalah kumpulan list yang berbeda tetapi saling berhubungan [1][2]. Setiap elemen pada multi linked list dapat membentuk list tersendiri, sehingga umumnya terdapat list induk dan list anak [1]. Elemen pada list induk menunjuk pada satu list anak, sehingga setiap elemen induk memiliki kumpulan anak yang terpisah dari anak elemen induk lainnya [1]. Pada contoh di modul, list induknya adalah list pegawai dan list anaknya adalah list anak dari setiap pegawai [1]. Keduanya berbentuk doubly linked list, yaitu setiap elemen memiliki pointer next dan prev [1][3].
 
-### B. Struktur ADT Multi Linked List <br/>
-Pada representasi pointer, ADT multi linked list punya dua jenis elemen dan dua jenis list. Elemen anak menyimpan info, next, dan prev. List anak menyimpan first dan last dari elemen anak. Elemen induk menyimpan info, list anak (lanak), next, dan prev. List induk menyimpan first dan last dari elemen induk [1].
+### B. Struktur ADT Multi Linked List
+Pada representasi pointer, ADT multi linked list memiliki dua jenis elemen dan dua jenis list. Elemen anak menyimpan info, next, dan prev. List anak menyimpan first dan last dari elemen anak. Elemen induk menyimpan info, list anak (lanak), next, dan prev. List induk menyimpan first dan last dari elemen induk [1].
+
 Contoh deklarasi:
 ```C++
 struct elemen_list_anak {
@@ -30,26 +31,27 @@ struct listinduk {
 };
 ```
 
-### C. Operasi dalam Multi Linked List <br/>
-#### 1. Insert
-- Insert anak: elemen induknya harus diketahui dulu, jadi induk dicari terlebih dahulu dengan findElm. Setelah itu elemen anak baru dimasukkan ke list anak milik induk tersebut, misalnya di posisi terakhir (insert last) [1].
-- Insert induk: caranya sama dengan insert pada singly, doubly, dan circular linked list [1].
-#### 2. Delete
-- Delete anak: induknya juga harus diketahui dulu. Setelah itu elemen anak dihapus dari list anak milik induk tersebut, misalnya elemen terakhir (delete last) [1].
-- Delete induk: saat elemen induk dihapus, seluruh anak milik induk tersebut juga harus dihapus [1].
+### C. Operasi dalam Multi Linked List
+#### 1. Penyisipan (*Insert*)
+- Penyisipan elemen anak: elemen induknya harus diketahui terlebih dahulu, sehingga induk dicari menggunakan `findElm`. Setelah itu, elemen anak baru dimasukkan ke list anak milik induk tersebut, misalnya pada posisi terakhir (*insert last*) [1].
+- Penyisipan elemen induk: dilakukan dengan cara yang sama seperti pada singly, doubly, dan circular linked list [1].
 
-### D. Primitif dalam Multi Linked List <br/>
-Primitif pada multi linked list dibuat untuk list induk dan list anak, dan nama primitif list anak diberi akhiran Anak [1]. Primitif yang ada di modul:
-#### 1. ListEmpty() dan ListEmptyAnak()
-#### 2. CreateList() dan CreateListAnak()
-#### 3. alokasi() dan alokasiAnak(), serta dealokasi() dan dealokasiAnak()
-#### 4. findElm(), fFindElm(), dan findBefore()
-#### 5. insertFirst(), insertAfter(), dan insertLast()
-#### 6. delFirst(), delLast(), delAfter(), dan delP()
-#### 7. printInfo(), nbList(), dan delAll()
+#### 2. Penghapusan (*Delete*)
+- Penghapusan elemen anak: induknya juga harus diketahui terlebih dahulu. Setelah itu, elemen anak dihapus dari list anak milik induk tersebut, misalnya elemen terakhir (*delete last*) [1].
+- Penghapusan elemen induk: ketika elemen induk dihapus, seluruh anak milik induk tersebut juga harus dihapus [1].
 
-### E. Circular Linked List <br/>
-Circular linked list adalah linked list yang elemen terakhirnya menunjuk kembali ke elemen pertama, sehingga list tidak punya ujung yang bernilai Nil [2][3]. Pada soal latihan modul, circular list dibuat dengan elemen yang menyimpan info dan next, dan list yang hanya menyimpan First [1]. Operasinya sama dengan linked list lainnya, yaitu createList, alokasi, dealokasi, insertFirst, insertAfter, insertLast, deleteFirst, deleteAfter, deleteLast, findElm, dan printInfo [1].
+### D. Primitif dalam Multi Linked List
+Primitif pada multi linked list dibuat untuk list induk dan list anak, dengan nama primitif list anak diberi akhiran Anak [1]. Primitif yang terdapat pada modul adalah sebagai berikut:
+#### 1. `ListEmpty()` dan `ListEmptyAnak()`
+#### 2. `CreateList()` dan `CreateListAnak()`
+#### 3. `alokasi()` dan `alokasiAnak()`, serta `dealokasi()` dan `dealokasiAnak()`
+#### 4. `findElm()`, `fFindElm()`, dan `findBefore()`
+#### 5. `insertFirst()`, `insertAfter()`, dan `insertLast()`
+#### 6. `delFirst()`, `delLast()`, `delAfter()`, dan `delP()`
+#### 7. `printInfo()`, `nbList()`, dan `delAll()`
+
+### E. Circular Linked List
+Circular linked list adalah linked list yang elemen terakhirnya menunjuk kembali ke elemen pertama, sehingga list tidak memiliki ujung yang bernilai Nil [2][3]. Pada soal latihan modul, circular list terdiri dari elemen yang menyimpan info dan next, serta list yang hanya menyimpan First [1]. Operasinya sama dengan linked list lainnya, yaitu `createList`, `alokasi`, `dealokasi`, `insertFirst`, `insertAfter`, `insertLast`, `deleteFirst`, `deleteAfter`, `deleteLast`, `findElm`, dan `printInfo` [1].
 
 ## Guided
 #### a. File mll.h 
@@ -917,7 +919,7 @@ int main()
     return 0;
 }
 ```
-Program ini menggunakan Multi Linked List untuk mengelola menu restoran, di mana tiap kategori makanan (parent) punya list makanan sendiri (child), dan keduanya berbentuk doubly linked list. `createList` dan `isEmpty` dipakai untuk menginisialisasi dan mengecek list, sedangkan `alokasiNode` dan `dealokasiNode` membuat dan menghapus node dengan `new` dan `delete`. Untuk parent maupun child ada `insertFirst`, `insertLast`, dan `insertAfter`, di mana `insertAfter` otomatis memanggil `insertLast` kalau node sebelumnya adalah elemen terakhir. Penghapusan lewat `deleteFirst`, `deleteLast`, dan `deleteAfter` menangani kasus list kosong atau cuma satu elemen, dan khusus untuk parent, list anaknya dihapus dulu lewat `hapusListAnak()` supaya tidak terjadi memory leak. `findParentByID()` dan `updateDataParentByID()` mencari parent lewat satu loop, sedangkan `findChildByID()` dan `updateDataChildByID()` harus loop ke tiap parent dulu baru ke child-nya. Untuk menampilkan data ada `printStrukturMLL()` untuk seluruh struktur, `printListInduk()` untuk kategori saja, dan `printListAnak()` untuk child dari satu parent, lalu `hapusListInduk()` dan `hapusListAnak()` menghapus seluruh isi list. Di `main()`, program membuat tiga kategori, mengisi menunya, lalu menguji pencarian, update, dan delete sambil menampilkan struktur sebelum dan sesudah perubahan.
+Program ini menggunakan Multi Linked List untuk mengelola menu restoran. Setiap kategori makanan (parent) memiliki list makanan tersendiri (child), dan keduanya berbentuk doubly linked list. Fungsi `createList` dan `isEmpty` digunakan untuk menginisialisasi dan memeriksa kondisi list, sedangkan `alokasiNode` dan `dealokasiNode` berfungsi membuat dan menghapus node menggunakan operator `new` dan `delete`. Baik pada parent maupun child tersedia operasi `insertFirst`, `insertLast`, dan `insertAfter`, dengan `insertAfter` yang secara otomatis memanggil `insertLast` jika node sebelumnya merupakan elemen terakhir. Operasi penghapusan dilakukan melalui `deleteFirst`, `deleteLast`, dan `deleteAfter`, yang telah menangani kondisi list kosong maupun list dengan satu elemen. Khusus pada parent, list anak dihapus terlebih dahulu melalui `hapusListAnak()` agar tidak terjadi *memory leak*. Fungsi `findParentByID()` dan `updateDataParentByID()` mencari parent melalui satu perulangan, sedangkan `findChildByID()` dan `updateDataChildByID()` harus menelusuri setiap parent terlebih dahulu sebelum mencari child-nya. Untuk menampilkan data, tersedia `printStrukturMLL()` untuk seluruh struktur, `printListInduk()` untuk daftar kategori, dan `printListAnak()` untuk child dari satu parent. Selain itu, `hapusListInduk()` dan `hapusListAnak()` digunakan untuk menghapus seluruh isi list. Pada `main()`, program membuat tiga kategori beserta menunya, kemudian menguji proses pencarian, pembaruan, dan penghapusan data, dengan menampilkan struktur sebelum dan sesudah perubahan.
 
 
 ## Unguided 
@@ -938,10 +940,7 @@ kode
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1.1]()
-
-##### Output 2
-![Screenshot Output Unguided 1.2]()
+![Screenshot Output Unguided 1]()
 
 penjelasan
 
@@ -1058,28 +1057,7 @@ kode
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2.1]()
-
-penjelasan
-
-### 3. soal
-#### a. File mll.h 
-```C++
-kode
-```
-#### b. File mll.cpp 
-```C++
-kode
-```
-#### c. File main.cpp
-```C++
-kode
-```
-### Output Unguided 3 :
-
-##### Output 1
-![Screenshot Output Unguided 3.1]()
-![Screenshot Output Unguided 3.1]()
+![Screenshot Output Unguided 2]()
 
 penjelasan
 
@@ -1087,5 +1065,6 @@ penjelasan
 kesimpulan
 
 ## Referensi
-[1] Tim Asisten Praktikum. (t.t.). Modul 2: Pengenalan Bahasa C++ (Bagian Kedua). Telkom University. 
-<br>[2] Indahyanti, Uce., & Rahmawati Yunianita. (2020). Buku Ajar Algoritma Dan Pemrograman Dalam Bahasa C++. Sidoarjo: Umsida Press. Diakses melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
+[1] Informatics Lab, "Modul 13: Multi Linked List," in Modul Praktikum Struktur Data. Bandung, Indonesia: Fakultas Informatika, Telkom University, n.d., pp. 92-101.
+<br/>[2] G. A. V. Pai, A Textbook of Data Structures and Algorithms 1: Mastering Linear Data Structures. Hoboken, NJ, USA: Wiley-ISTE, 2023, doi: 10.1002/9781394192076.
+<br/>[3] T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, Introduction to Algorithms, 4th ed. Cambridge, MA, USA: MIT Press, 2022.
