@@ -940,7 +940,7 @@ kode
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1]()
+![Screenshot Output Unguided 1](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-13/Screenshot_Output/Output-Unguided-1.png?raw=true)
 
 penjelasan
 
@@ -1057,7 +1057,7 @@ kode
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2]()
+![Screenshot Output Unguided 2](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-13/Screenshot_Output/Output-Unguided-2.png?raw=true)
 
 penjelasan
 
