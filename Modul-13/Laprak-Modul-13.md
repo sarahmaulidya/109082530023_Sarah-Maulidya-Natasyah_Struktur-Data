@@ -46,12 +46,10 @@ Primitif pada multi linked list dibuat untuk list induk dan list anak, dengan na
 #### 2. `CreateList()` dan `CreateListAnak()`
 #### 3. `alokasi()` dan `alokasiAnak()`, serta `dealokasi()` dan `dealokasiAnak()`
 #### 4. `findElm()`, `fFindElm()`, dan `findBefore()`
-#### 5. `insertFirst()`, `insertAfter()`, dan `insertLast()`
-#### 6. `delFirst()`, `delLast()`, `delAfter()`, dan `delP()`
+#### 5. `insertFirst()`, `insertAfter()`, dan `insertLast()`, beserta operasi insert untuk anak
+#### 6. `delFirst()`, `delLast()`, `delAfter()`, dan `delP()`, beserta operasi delete untuk anak
 #### 7. `printInfo()`, `nbList()`, dan `delAll()`
 
-### E. Circular Linked List
-Circular linked list adalah linked list yang elemen terakhirnya menunjuk kembali ke elemen pertama, sehingga list tidak memiliki ujung yang bernilai Nil [2][3]. Pada soal latihan modul, circular list terdiri dari elemen yang menyimpan info dan next, serta list yang hanya menyimpan First [1]. Operasinya sama dengan linked list lainnya, yaitu `createList`, `alokasi`, `dealokasi`, `insertFirst`, `insertAfter`, `insertLast`, `deleteFirst`, `deleteAfter`, `deleteLast`, `findElm`, dan `printInfo` [1].
 
 ## Guided
 #### a. File mll.h 
@@ -919,7 +917,7 @@ int main()
     return 0;
 }
 ```
-Program ini menggunakan Multi Linked List untuk mengelola menu restoran. Setiap kategori makanan (parent) memiliki list makanan tersendiri (child), dan keduanya berbentuk doubly linked list. Fungsi `createList` dan `isEmpty` digunakan untuk menginisialisasi dan memeriksa kondisi list, sedangkan `alokasiNode` dan `dealokasiNode` berfungsi membuat dan menghapus node menggunakan operator `new` dan `delete`. Baik pada parent maupun child tersedia operasi `insertFirst`, `insertLast`, dan `insertAfter`, dengan `insertAfter` yang secara otomatis memanggil `insertLast` jika node sebelumnya merupakan elemen terakhir. Operasi penghapusan dilakukan melalui `deleteFirst`, `deleteLast`, dan `deleteAfter`, yang telah menangani kondisi list kosong maupun list dengan satu elemen. Khusus pada parent, list anak dihapus terlebih dahulu melalui `hapusListAnak()` agar tidak terjadi *memory leak*. Fungsi `findParentByID()` dan `updateDataParentByID()` mencari parent melalui satu perulangan, sedangkan `findChildByID()` dan `updateDataChildByID()` harus menelusuri setiap parent terlebih dahulu sebelum mencari child-nya. Untuk menampilkan data, tersedia `printStrukturMLL()` untuk seluruh struktur, `printListInduk()` untuk daftar kategori, dan `printListAnak()` untuk child dari satu parent. Selain itu, `hapusListInduk()` dan `hapusListAnak()` digunakan untuk menghapus seluruh isi list. Pada `main()`, program membuat tiga kategori beserta menunya, kemudian menguji proses pencarian, pembaruan, dan penghapusan data, dengan menampilkan struktur sebelum dan sesudah perubahan.
+Program ini mengimplementasikan struktur data Multi Linked List untuk mengelola menu restoran. Setiap kategori makanan berperan sebagai parent yang memiliki list makanan sendiri sebagai child, dan keduanya menggunakan Doubly Linked List. File `mll.h` berisi deklarasi struct dan fungsi yang digunakan untuk mengelola list, sedangkan `mll.cpp` berisi implementasi dari fungsi-fungsi tersebut. Fungsi `createListInduk()` dan `createListAnak()` digunakan untuk menginisialisasi list, sementara `alokasiNodeParent()` dan `alokasiNodeChild()` digunakan untuk membuat node baru. Pada parent maupun child terdapat operasi penambahan menggunakan `insertFirst`, `insertLast`, dan `insertAfter`, serta operasi penghapusan menggunakan `deleteFirst`, `deleteLast`, dan `deleteAfter`. Khusus pada penghapusan parent, seluruh node child di dalamnya juga akan dihapus terlebih dahulu melalui `hapusListAnak()` agar tidak terjadi memory leak. Selain itu, terdapat fungsi `findParentByID()` dan `findChildByID()` untuk mencari data berdasarkan ID, serta `updateDataParentByID()` dan `updateDataChildByID()` untuk memperbarui data kategori maupun makanan. Fungsi `printStrukturMLL()`, `printListInduk()`, dan `printListAnak()` digunakan untuk menampilkan isi list. Pada file `main.cpp`, program membuat tiga kategori makanan beserta daftar menunya, kemudian menguji operasi penambahan, pencarian, pembaruan, dan penghapusan data. Hasil struktur menu ditampilkan sebelum dan sesudah proses perubahan.
 
 
 ## Unguided 
@@ -927,22 +925,521 @@ Program ini menggunakan Multi Linked List untuk mengelola menu restoran. Setiap 
 ### 1. Perhatikan program 46 `multilist.h`, buat `multilist.cpp` untuk implementasi semua fungsi pada `multilist.h`. Buat `main.cpp` untuk pemanggilan fungsi-fungsi tersebut.
 #### a. File multilist.h 
 ```C++
-kode
+#ifndef MULTILIST_H
+#define MULTILIST_H
+
+#include <iostream>
+#include <cstddef>
+using namespace std;
+
+#define Nil NULL
+
+typedef bool boolean;
+typedef int infotypeanak;
+typedef int infotypeinduk;
+typedef struct elemen_list_induk *address;
+typedef struct elemen_list_anak *address_anak;
+
+struct elemen_list_anak {
+    infotypeanak info;
+    address_anak next;
+    address_anak prev;
+};
+
+struct listanak {
+    address_anak first;
+    address_anak last;
+};
+
+struct elemen_list_induk {
+    infotypeinduk info;
+    listanak lanak;
+    address next;
+    address prev;
+};
+
+struct listinduk {
+    address first;
+    address last;
+};
+
+boolean ListEmpty(listinduk L);
+boolean ListEmptyAnak(listanak L);
+
+void CreateList(listinduk &L);
+void CreateListAnak(listanak &L);
+
+address alokasi(infotypeinduk P);
+address_anak alokasiAnak(infotypeanak P);
+void dealokasi(address P);
+void dealokasiAnak(address_anak P);
+
+address findElm(listinduk L, infotypeinduk X);
+address_anak findElm(listanak Lanak, infotypeanak X);
+boolean fFindElm(listinduk L, address P);
+boolean fFindElmanak(listanak Lanak, address_anak P);
+address findBefore(listinduk L, address P);
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P);
+
+void insertFirst(listinduk &L, address P);
+void insertAfter(listinduk &L, address P, address Prec);
+void insertLast(listinduk &L, address P);
+void insertFirstAnak(listanak &L, address_anak P);
+void insertAfterAnak(listanak &L, address_anak P, address_anak Prec);
+void insertLastAnak(listanak &L, address_anak P);
+
+void delFirst(listinduk &L, address &P);
+void delLast(listinduk &L, address &P);
+void delAfter(listinduk &L, address &P, address Prec);
+void delP(listinduk &L, infotypeinduk X);
+void delFirstAnak(listanak &L, address_anak &P);
+void delLastAnak(listanak &L, address_anak &P);
+void delAfterAnak(listanak &L, address_anak &P, address_anak Prec);
+void delPAnak(listanak &L, infotypeanak X);
+
+void printInfo(listinduk L);
+int nbList(listinduk L);
+void printInfoAnak(listanak Lanak);
+int nbListAnak(listanak Lanak);
+
+void delAll(listinduk &L);
+
+#endif
 ```
 #### b. File multilist.cpp 
 ```C++
-kode
+#include "multilist.h"
+
+boolean ListEmpty(listinduk L) {
+    return L.first == Nil;
+}
+
+boolean ListEmptyAnak(listanak L) {
+    return L.first == Nil;
+}
+
+void CreateList(listinduk &L) {
+    L.first = Nil;
+    L.last = Nil;
+}
+
+void CreateListAnak(listanak &L) {
+    L.first = Nil;
+    L.last = Nil;
+}
+
+address alokasi(infotypeinduk P) {
+    address Q = new elemen_list_induk;
+    if (Q != Nil) {
+        Q->info = P;
+        Q->next = Nil;
+        Q->prev = Nil;
+        CreateListAnak(Q->lanak);
+    }
+    return Q;
+}
+
+address_anak alokasiAnak(infotypeanak P) {
+    address_anak Q = new elemen_list_anak;
+    if (Q != Nil) {
+        Q->info = P;
+        Q->next = Nil;
+        Q->prev = Nil;
+    }
+    return Q;
+}
+
+void dealokasi(address P) {
+    delete P;
+}
+
+void dealokasiAnak(address_anak P) {
+    delete P;
+}
+
+address findElm(listinduk L, infotypeinduk X) {
+    address P = L.first;
+    while (P != Nil) {
+        if (P->info == X) {
+            return P;
+        }
+        P = P->next;
+    }
+    return Nil;
+}
+
+address_anak findElm(listanak Lanak, infotypeanak X) {
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        if (P->info == X) {
+            return P;
+        }
+        P = P->next;
+    }
+    return Nil;
+}
+
+boolean fFindElm(listinduk L, address P) {
+    address Q = L.first;
+    while (Q != Nil) {
+        if (Q == P) {
+            return true;
+        }
+        Q = Q->next;
+    }
+    return false;
+}
+
+boolean fFindElmanak(listanak Lanak, address_anak P) {
+    address_anak Q = Lanak.first;
+    while (Q != Nil) {
+        if (Q == P) {
+            return true;
+        }
+        Q = Q->next;
+    }
+    return false;
+}
+
+address findBefore(listinduk L, address P) {
+    if (!fFindElm(L, P)) {
+        return Nil;
+    }
+    return P->prev;
+}
+
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P) {
+    if (P == Nil || !fFindElmanak(Lanak, P) || P->info != X) {
+        return Nil;
+    }
+    return P->prev;
+}
+
+void insertFirst(listinduk &L, address P) {
+    if (ListEmpty(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->next = L.first;
+        L.first->prev = P;
+        L.first = P;
+    }
+}
+
+void insertAfter(listinduk &L, address P, address Prec) {
+    if (Prec == L.last) {
+        insertLast(L, P);
+    } else {
+        P->next = Prec->next;
+        P->prev = Prec;
+        Prec->next->prev = P;
+        Prec->next = P;
+    }
+}
+
+void insertLast(listinduk &L, address P) {
+    if (ListEmpty(L)) {
+        insertFirst(L, P);
+    } else {
+        P->prev = L.last;
+        L.last->next = P;
+        L.last = P;
+    }
+}
+
+void insertFirstAnak(listanak &L, address_anak P) {
+    if (ListEmptyAnak(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->next = L.first;
+        L.first->prev = P;
+        L.first = P;
+    }
+}
+
+void insertAfterAnak(listanak &L, address_anak P, address_anak Prec) {
+    if (Prec == L.last) {
+        insertLastAnak(L, P);
+    } else {
+        P->next = Prec->next;
+        P->prev = Prec;
+        Prec->next->prev = P;
+        Prec->next = P;
+    }
+}
+
+void insertLastAnak(listanak &L, address_anak P) {
+    if (ListEmptyAnak(L)) {
+        insertFirstAnak(L, P);
+    } else {
+        P->prev = L.last;
+        L.last->next = P;
+        L.last = P;
+    }
+}
+
+void delFirst(listinduk &L, address &P) {
+    P = L.first;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.first = P->next;
+        L.first->prev = Nil;
+        P->next = Nil;
+    }
+    address_anak Q;
+    while (!ListEmptyAnak(P->lanak)) {
+        delFirstAnak(P->lanak, Q);
+        dealokasiAnak(Q);
+    }
+}
+
+void delLast(listinduk &L, address &P) {
+    P = L.last;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.last = P->prev;
+        L.last->next = Nil;
+        P->prev = Nil;
+    }
+    address_anak Q;
+    while (!ListEmptyAnak(P->lanak)) {
+        delFirstAnak(P->lanak, Q);
+        dealokasiAnak(Q);
+    }
+}
+
+void delAfter(listinduk &L, address &P, address Prec) {
+    P = Prec->next;
+    if (P == Nil) {
+        return;
+    }
+    if (P == L.last) {
+        delLast(L, P);
+    } else {
+        Prec->next = P->next;
+        P->next->prev = Prec;
+        P->next = Nil;
+        P->prev = Nil;
+        address_anak Q;
+        while (!ListEmptyAnak(P->lanak)) {
+            delFirstAnak(P->lanak, Q);
+            dealokasiAnak(Q);
+        }
+    }
+}
+
+void delP(listinduk &L, infotypeinduk X) {
+    address P = findElm(L, X);
+    if (P == Nil) {
+        return;
+    }
+    if (P == L.first) {
+        delFirst(L, P);
+    } else if (P == L.last) {
+        delLast(L, P);
+    } else {
+        delAfter(L, P, P->prev);
+    }
+    dealokasi(P);
+}
+
+void delFirstAnak(listanak &L, address_anak &P) {
+    P = L.first;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.first = P->next;
+        L.first->prev = Nil;
+        P->next = Nil;
+    }
+}
+
+void delLastAnak(listanak &L, address_anak &P) {
+    P = L.last;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.last = P->prev;
+        L.last->next = Nil;
+        P->prev = Nil;
+    }
+}
+
+void delAfterAnak(listanak &L, address_anak &P, address_anak Prec) {
+    P = Prec->next;
+    if (P == Nil) {
+        return;
+    }
+    if (P == L.last) {
+        delLastAnak(L, P);
+    } else {
+        Prec->next = P->next;
+        P->next->prev = Prec;
+        P->next = Nil;
+        P->prev = Nil;
+    }
+}
+
+void delPAnak(listanak &L, infotypeanak X) {
+    address_anak P = findElm(L, X);
+    if (P == Nil) {
+        return;
+    }
+    if (P == L.first) {
+        delFirstAnak(L, P);
+    } else if (P == L.last) {
+        delLastAnak(L, P);
+    } else {
+        delAfterAnak(L, P, P->prev);
+    }
+    dealokasiAnak(P);
+}
+
+void printInfo(listinduk L) {
+    if (ListEmpty(L)) {
+        cout << "(list induk kosong)" << endl;
+        return;
+    }
+    address P = L.first;
+    while (P != Nil) {
+        cout << "Induk " << P->info << " : ";
+        printInfoAnak(P->lanak);
+        P = P->next;
+    }
+}
+
+int nbList(listinduk L) {
+    int n = 0;
+    address P = L.first;
+    while (P != Nil) {
+        n++;
+        P = P->next;
+    }
+    return n;
+}
+
+void printInfoAnak(listanak Lanak) {
+    if (ListEmptyAnak(Lanak)) {
+        cout << "(tidak ada anak)" << endl;
+        return;
+    }
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        cout << P->info << " ";
+        P = P->next;
+    }
+    cout << endl;
+}
+
+int nbListAnak(listanak Lanak) {
+    int n = 0;
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        n++;
+        P = P->next;
+    }
+    return n;
+}
+
+void delAll(listinduk &L) {
+    address P;
+    while (!ListEmpty(L)) {
+        delFirst(L, P);
+        dealokasi(P);
+    }
+}
 ```
 #### c. File main.cpp
 ```C++
-kode
+#include "multilist.h"
+
+int main() {
+    listinduk L;
+    address P1 = Nil;
+    address P2 = Nil;
+    address_anak A1 = Nil;
+    CreateList(L);
+
+    cout << "coba insert first, last, dan after induk" << endl;
+    P1 = alokasi(2);
+    insertFirst(L, P1);
+    P1 = alokasi(4);
+    insertLast(L, P1);
+    P1 = alokasi(1);
+    insertFirst(L, P1);
+    P1 = findElm(L, 2);
+    P2 = alokasi(3);
+    insertAfter(L, P2, P1);
+    printInfo(L);
+    cout << "jumlah induk : " << nbList(L) << endl;
+
+    cout << endl << "coba insert first, last, dan after anak" << endl;
+    P1 = findElm(L, 1);
+    insertLastAnak(P1->lanak, alokasiAnak(11));
+    insertLastAnak(P1->lanak, alokasiAnak(13));
+    insertFirstAnak(P1->lanak, alokasiAnak(10));
+    A1 = findElm(P1->lanak, 11);
+    insertAfterAnak(P1->lanak, alokasiAnak(12), A1);
+
+    P1 = findElm(L, 2);
+    insertLastAnak(P1->lanak, alokasiAnak(21));
+    insertLastAnak(P1->lanak, alokasiAnak(22));
+
+    P1 = findElm(L, 3);
+    insertFirstAnak(P1->lanak, alokasiAnak(31));
+    printInfo(L);
+    cout << "jumlah anak induk 1 : " << nbListAnak(findElm(L, 1)->lanak) << endl;
+
+    cout << endl << "coba find" << endl;
+    P1 = findElm(L, 3);
+    if (P1 != Nil)
+        cout << "induk 3 ditemukan" << endl;
+    if (findElm(L, 9) == Nil)
+        cout << "induk 9 tidak ditemukan" << endl;
+    P2 = findBefore(L, P1);
+    cout << "sebelum induk 3 adalah induk " << P2->info << endl;
+    A1 = findElm(findElm(L, 1)->lanak, 12);
+    cout << "sebelum anak 12 adalah anak "
+         << findBeforeAnak(findElm(L, 1)->lanak, 12, A1)->info << endl;
+
+    cout << endl << "coba delete anak" << endl;
+    P1 = findElm(L, 1);
+    delFirstAnak(P1->lanak, A1);
+    dealokasiAnak(A1);
+    delLastAnak(P1->lanak, A1);
+    dealokasiAnak(A1);
+    delAfterAnak(P1->lanak, A1, P1->lanak.first);
+    dealokasiAnak(A1);
+    delPAnak(findElm(L, 2)->lanak, 21);
+    printInfo(L);
+
+    cout << endl << "coba delete induk (anak ikut terhapus)" << endl;
+    delFirst(L, P1);
+    dealokasi(P1);
+    delLast(L, P1);
+    dealokasi(P1);
+    delP(L, 3);
+    printInfo(L);
+
+    cout << endl << "coba delete all" << endl;
+    delAll(L);
+    printInfo(L);
+    return 0;
+}
 ```
 ### Output Unguided 1 :
 
 ##### Output 1
 ![Screenshot Output Unguided 1](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-13/Screenshot_Output/Output-Unguided-1.png?raw=true)
 
-penjelasan
+Program ini mengimplementasikan Multi Linked List, yaitu list induk yang menggunakan Doubly Linked List dan setiap elemen induknya memiliki list anak sendiri yang juga menggunakan Doubly Linked List. File `multilist.h` berisi deklarasi struct dan fungsi untuk mengelola list induk maupun anak. Pada file `multilist.cpp`, fungsi `alokasi()` digunakan untuk membuat elemen induk sekaligus menginisialisasi list anak yang masih kosong. Fungsi `insertFirst()`, `insertLast()`, dan `insertAfter()` digunakan untuk menambahkan elemen, sedangkan fungsi `delFirst()`, `delLast()`, `delAfter()`, dan `delP()` digunakan untuk menghapus elemen induk. Saat induk dihapus, seluruh elemen anak di dalamnya juga ikut dihapus. Terdapat juga fungsi pencarian seperti `findElm()` dan `findBefore()`, serta `printInfo()` untuk menampilkan isi list. Pada file `main.cpp`, dilakukan pengujian operasi insert, pencarian, penghapusan elemen anak dan induk, hingga `delAll()` untuk menghapus seluruh data dalam list.
 
 ### 2. Buatlah ADT Multi Linked list sebagai berikut di dalam file `circularlist.h`:
 ```C++
@@ -1044,25 +1541,250 @@ int main()
 ```
 #### a. File circularlist.h 
 ```C++
-kode
+#ifndef CIRCULARLIST_H
+#define CIRCULARLIST_H
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+#define Nil NULL
+
+struct mahasiswa {
+    string nama;
+    string nim;
+    char jenis_kelamin;
+    float ipk;
+};
+
+typedef mahasiswa infotype;
+typedef struct ElmList *address;
+
+struct ElmList {
+    infotype info;
+    address next;
+};
+
+struct List {
+    address First;
+};
+
+void createList(List &L);
+address alokasi(infotype x);
+void dealokasi(address &P);
+
+void insertFirst(List &L, address P);
+void insertAfter(List &L, address Prec, address P);
+void insertLast(List &L, address P);
+
+void deleteFirst(List &L, address &P);
+void deleteAfter(List &L, address Prec, address &P);
+void deleteLast(List &L, address &P);
+
+address findElm(List L, infotype x);
+void printInfo(List L);
+
+#endif
 ```
 #### b. File circularlist.cpp 
 ```C++
-kode
+#include "circularlist.h"
+
+void createList(List &L) {
+    L.First = Nil;
+}
+
+address alokasi(infotype x) {
+    address P = new ElmList;
+    if (P != Nil) {
+        P->info = x;
+        P->next = Nil;
+    }
+    return P;
+}
+
+void dealokasi(address &P) {
+    delete P;
+    P = Nil;
+}
+
+void insertFirst(List &L, address P) {
+    if (L.First == Nil) {
+        P->next = P;
+        L.First = P;
+    } else {
+        address last = L.First;
+        while (last->next != L.First) {
+            last = last->next;
+        }
+        P->next = L.First;
+        last->next = P;
+        L.First = P;
+    }
+}
+
+void insertAfter(List &L, address Prec, address P) {
+    if (L.First == Nil) {
+        insertFirst(L, P);
+    } else {
+        P->next = Prec->next;
+        Prec->next = P;
+    }
+}
+
+void insertLast(List &L, address P) {
+    if (L.First == Nil) {
+        insertFirst(L, P);
+    } else {
+        address last = L.First;
+        while (last->next != L.First) {
+            last = last->next;
+        }
+        last->next = P;
+        P->next = L.First;
+    }
+}
+
+void deleteFirst(List &L, address &P) {
+    if (L.First == Nil) {
+        P = Nil;
+    } else if (L.First->next == L.First) {
+        P = L.First;
+        L.First = Nil;
+        P->next = Nil;
+    } else {
+        address last = L.First;
+        while (last->next != L.First) {
+            last = last->next;
+        }
+        P = L.First;
+        L.First = P->next;
+        last->next = L.First;
+        P->next = Nil;
+    }
+}
+
+void deleteAfter(List &L, address Prec, address &P) {
+    if (L.First == Nil || Prec == Nil) {
+        P = Nil;
+    } else if (Prec->next == L.First) {
+        deleteFirst(L, P);
+    } else {
+        P = Prec->next;
+        Prec->next = P->next;
+        P->next = Nil;
+    }
+}
+
+void deleteLast(List &L, address &P) {
+    if (L.First == Nil) {
+        P = Nil;
+    } else if (L.First->next == L.First) {
+        deleteFirst(L, P);
+    } else {
+        address Prec = L.First;
+        while (Prec->next->next != L.First) {
+            Prec = Prec->next;
+        }
+        P = Prec->next;
+        Prec->next = L.First;
+        P->next = Nil;
+    }
+}
+
+address findElm(List L, infotype x) {
+    if (L.First == Nil) {
+        return Nil;
+    }
+    address P = L.First;
+    do {
+        if (P->info.nim == x.nim) {
+            return P;
+        }
+        P = P->next;
+    } while (P != L.First);
+    return Nil;
+}
+
+void printInfo(List L) {
+    if (L.First == Nil) {
+        return;
+    }
+    address P = L.First;
+    do {
+        cout << "Nama : " << P->info.nama << endl;
+        cout << "NIM  : " << P->info.nim << endl;
+        cout << "L/P  : " << P->info.jenis_kelamin << endl;
+        cout << "IPK  : " << P->info.ipk << endl;
+        cout << endl;
+        P = P->next;
+    } while (P != L.First);
+}
 ```
 #### c. File main.cpp
 ```C++
-kode
+#include "circularlist.h"
+
+address createData(string nama, string nim, char jenis_kelamin, float ipk) {
+    infotype x;
+    address P;
+    x.nama = nama;
+    x.nim = nim;
+    x.jenis_kelamin = jenis_kelamin;
+    x.ipk = ipk;
+    P = alokasi(x);
+    return P;
+}
+
+int main() {
+    List L, A, B, L2;
+    address P1 = Nil;
+    address P2 = Nil;
+    infotype x;
+    createList(L);
+
+    cout << "coba insert first, last, dan after" << endl;
+    P1 = createData("Danu", "04", 'l', 4.0);
+    insertFirst(L, P1);
+
+    P1 = createData("Fahmi", "06", 'l', 3.45);
+    insertLast(L, P1);
+    P1 = createData("Bobi", "02", 'l', 3.71);
+    insertFirst(L, P1);
+
+    P1 = createData("Ali", "01", 'l', 3.3);
+    insertFirst(L, P1);
+
+    P1 = createData("Gita", "07", 'p', 3.75);
+    insertLast(L, P1);
+
+    x.nim = "02";
+    P1 = findElm(L, x);
+    P2 = createData("Cindi", "03", 'p', 3.5);
+    insertAfter(L, P1, P2);
+
+    x.nim = "07";
+    P1 = findElm(L, x);
+    P2 = createData("Hilmi", "08", 'p', 3.3);
+    insertAfter(L, P1, P2);
+
+    x.nim = "04";
+    P1 = findElm(L, x);
+    P2 = createData("Eli", "05", 'p', 3.4);
+    insertAfter(L, P1, P2);
+    printInfo(L);
+    return 0;
+}
 ```
 ### Output Unguided 2 :
 
 ##### Output 1
 ![Screenshot Output Unguided 2](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-13/Screenshot_Output/Output-Unguided-2.png?raw=true)
 
-penjelasan
+Program ini mengimplementasikan Circular Linked List untuk menyimpan data mahasiswa yang terdiri dari nama, NIM, jenis kelamin, dan IPK. Pada file `circularlist.h`, dibuat struct mahasiswa, `ElmList`, dan `List` serta deklarasi fungsi yang digunakan. File `circularlist.cpp` berisi implementasi operasi pada list, seperti `insertFirst()`, `insertLast()`, dan `insertAfter()` untuk menambahkan data, serta `deleteFirst()`, `deleteAfter()`, dan `deleteLast()` untuk menghapus data. Karena menggunakan Circular Linked List, node terakhir akan selalu menunjuk kembali ke `First`. Fungsi `findElm()` digunakan untuk mencari mahasiswa berdasarkan NIM, sedangkan `printInfo()` digunakan untuk menampilkan seluruh data mahasiswa dengan perulangan `do-while`. Pada file `main.cpp`, data mahasiswa Ali sampai Hilmi dimasukkan menggunakan beberapa operasi insert, sehingga menghasilkan 8 data mahasiswa yang ditampilkan berdasarkan urutan NIM dari 01 sampai 08.
 
 ## Kesimpulan
-kesimpulan
+Dari praktikum ini dapat disimpulkan bahwa Multi Linked List terdiri dari list induk dan list anak, di mana setiap induk memiliki list anak masing-masing yang menggunakan konsep Doubly Linked List. Operasi insert, pencarian, update, dan delete dapat diterapkan pada kedua list, dengan seluruh anak ikut dihapus ketika induknya dihapus. Selain itu, Circular Linked List memiliki karakteristik elemen terakhir yang menunjuk kembali ke elemen pertama. Kedua struktur data ini dapat digunakan untuk mengelola data yang saling berhubungan maupun tersusun secara melingkar.
 
 ## Referensi
 [1] Informatics Lab, "Modul 13: Multi Linked List," in Modul Praktikum Struktur Data. Bandung, Indonesia: Fakultas Informatika, Telkom University, n.d., pp. 92-101.
