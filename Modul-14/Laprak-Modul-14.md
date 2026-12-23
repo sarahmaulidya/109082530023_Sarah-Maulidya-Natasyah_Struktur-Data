@@ -4,7 +4,7 @@
 ## Dasar Teori
 ### A. Pengertian Graph <br/>
 Graph adalah himpunan node (vertex) yang dihubungkan oleh edge, ditulis G = (V, E) [1][2][3]. Dua node dikatakan bertetangga jika dihubungkan langsung oleh sebuah edge [1]. Berdasarkan arah edge, graph dibagi dua [1][3]:
-- Graph berarah (directed): edge punya arah, jadi A ke B belum tentu berarti B ke A.
+- Graph berarah (directed): edge memiliki arah, jadi A ke B belum tentu berarti B ke A.
 - Graph tidak berarah (undirected): edge berlaku dua arah, jadi A terhubung ke B berarti B juga terhubung ke A.
 
 ### B. Representasi Graph <br/>
@@ -33,7 +33,7 @@ Penelusuran graph mengunjungi semua node yang bisa dicapai dari node awal. visit
 Keduanya berkompleksitas O(V + E) pada adjacency list [3].
 
 ### D. Topological Sort <br/>
-Topological sort mengubah urutan parsial (graph berarah, X < Y berarti X sebelum Y) menjadi urutan linear. Caranya: pilih elemen yang tidak punya predecessor, pindahkan ke hasil, hapus dari himpunan, lalu ulangi sampai himpunan kosong [1][3]. Satu urutan parsial bisa menghasilkan beberapa urutan linear [1].
+Topological sort mengubah urutan parsial (graph berarah, X < Y berarti X sebelum Y) menjadi urutan linear. Prosesnya dilakukan dengan memilih elemen yang tidak punya predecessor, pindahkan ke hasil, hapus dari himpunan, lalu ulangi sampai himpunan kosong [1][3]. Satu urutan parsial bisa menghasilkan beberapa urutan linear [1].
 
 ## Guided
 ### a. File graph.h
@@ -426,11 +426,10 @@ int main()
     return 0;
 }
 ```
-Program ini membuat graph tidak berarah dengan multi linked list. List induk berisi node (`ElmNode`) dan tiap node punya list edge (`ElmEdge`) ke node tetangganya. `InsertNode` menambah node di akhir list, `FindNode` mencari alamat node berdasarkan info, dan `ConnectNode` membuat dua edge sekaligus (node1 ke node2 dan sebaliknya) karena graph tidak berarah. `DeleteNode` menghapus node beserta semua edge yang masuk ke node itu (lewat `DisconnectNode`) dan edge yang keluar darinya. `PrintBFS` menelusuri graph level demi level dengan queue, sedangkan `PrintDFS` menelusuri satu cabang sedalam mungkin dengan stack, dan keduanya memakai visited supaya node tidak dikunjungi dua kali. Di main, dibuat 6 node (A sampai F) dengan 8 edge, lalu ditampilkan adjacency list dan hasil BFS dan DFS dari node A, kemudian node E dihapus dan semuanya ditampilkan lagi.
+Program ini membuat graph tidak berarah menggunakan multi linked list, yaitu list induk berisi node `ElmNode` dan setiap node memiliki list edge `ElmEdge` yang menghubungkannya dengan node lain. `InsertNode` menambahkan node di akhir list, `FindNode` mencari node berdasarkan info, dan `ConnectNode` menghubungkan dua node secara dua arah. `DeleteNode` menghapus node beserta edge yang terhubung dengannya. `PrintBFS` menelusuri graph level demi level menggunakan queue, sedangkan `PrintDFS` menelusuri satu cabang sedalam mungkin menggunakan stack. Keduanya menggunakan `visited` agar node tidak dikunjungi berulang kali. Pada program utama dibuat 6 node (A–F) dengan 8 edge, kemudian ditampilkan adjacency list dan hasil traversal sebelum dan sesudah node E dihapus.
 
 ## Unguided 
 ### 1. Buatlah ADT Graph tidak berarah file “graph.h”:
-#### a. File .h
 ```C++
 Type infoGraph: char
 Type adrNode : pointer to ElmNode
@@ -454,69 +453,677 @@ procedure ConnectNode (input/output N1, N2 : adrNode)
 procedure PrintInfoGraph (input G : Graph)
 ```
 Buatlah implementasi ADT Graph pada file `graph.cpp` dan cobalah hasil implementasi ADT pada file `main.cpp`.
+
+![Ilustrasi Graph](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-14/Unguided/Unguided-1/Ilustrasi-Graph.png?raw=true)
+
+#### a. File graph.h
 ```C++
-kode
+#ifndef GRAPH_H
+#define GRAPH_H
+
+#include <iostream>
+using namespace std;
+
+typedef char infoGraph;
+typedef struct ElmNode *adrNode;
+typedef struct ElmEdge *adrEdge;
+
+struct ElmNode {
+    infoGraph info;
+    int visited;
+    adrEdge firstEdge;
+    adrNode Next;
+};
+
+struct ElmEdge {
+    adrNode Node;
+    adrEdge Next;
+};
+
+struct Graph {
+    adrNode first;
+};
+
+void CreateGraph(Graph &G);
+void InsertNode(Graph &G, infoGraph X);
+adrNode FindNode(Graph G, infoGraph X);
+void InsertEdge(adrNode dari, adrNode ke);
+void ConnectNode(adrNode N1, adrNode N2);
+void PrintInfoGraph(Graph G);
+
+#endif
 ```
-#### b. File .cpp
+#### b. File graph.cpp
 ```C++
-kode
+#include "graph.h"
+
+void CreateGraph(Graph &G) {
+    G.first = NULL;
+}
+
+void InsertNode(Graph &G, infoGraph X) {
+    adrNode P = new ElmNode;
+    P->info = X;
+    P->visited = 0;
+    P->firstEdge = NULL;
+    P->Next = NULL;
+    if (G.first == NULL) {
+        G.first = P;
+    } else {
+        adrNode Q = G.first;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = P;
+    }
+}
+
+adrNode FindNode(Graph G, infoGraph X) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        if (P->info == X) {
+            return P;
+        }
+        P = P->Next;
+    }
+    return NULL;
+}
+
+void InsertEdge(adrNode dari, adrNode ke) {
+    adrEdge E = new ElmEdge;
+    E->Node = ke;
+    E->Next = NULL;
+    if (dari->firstEdge == NULL) {
+        dari->firstEdge = E;
+    } else {
+        adrEdge Q = dari->firstEdge;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = E;
+    }
+}
+
+void ConnectNode(adrNode N1, adrNode N2) {
+    if (N1 == NULL || N2 == NULL) {
+        return;
+    }
+    InsertEdge(N1, N2);
+    InsertEdge(N2, N1);
+}
+
+void PrintInfoGraph(Graph G) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        cout << "Node " << P->info << " terhubung ke:";
+        adrEdge E = P->firstEdge;
+        while (E != NULL) {
+            cout << " " << E->Node->info;
+            E = E->Next;
+        }
+        cout << endl;
+        P = P->Next;
+    }
+}
 ```
 #### c. File main.cpp
 ```C++
-kode
+#include "graph.h"
+
+int main() {
+    Graph G;
+    CreateGraph(G);
+
+    for (char c = 'A'; c <= 'H'; c++) {
+        InsertNode(G, c);
+    }
+
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'B'));
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'C'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'D'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'E'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'F'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'G'));
+    ConnectNode(FindNode(G, 'D'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'E'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'F'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'G'), FindNode(G, 'H'));
+
+    PrintInfoGraph(G);
+    return 0;
+}
 ```
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1.]()
+![Screenshot Output Unguided 1](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-14/Screenshot_Output/Output-Unguided-1.png?raw=true)
 
-penjelasan
+Program ini membuat graph tidak berarah dengan representasi multi linked list yaitu list induk berisi node `ElmNode` dan list anak berisi edge `ElmEdge` dari tiap node. `InsertNode` menambah node di akhir list, sedangkan `FindNode` mencari alamat node berdasarkan infonya. `FindNode` ditambahkan karena `ConnectNode` menerima alamat node `adrNode`, bukan info, jadi alamatnya harus dicari dulu. Karena graph tidak berarah, `ConnectNode` memanggil `InsertEdge` dua kali, N1 ke N2 dan N2 ke N1. `InsertEdge` menambah satu edge di akhir list edge sebuah node. `PrintInfoGraph` menampilkan tiap node beserta node-node yang terhubung dengannya. Di main, node A sampai H dibuat lalu dihubungkan sesuai Gambar Ilustrasi-Graph.
 
 ### 2. Buatlah prosedur untuk menampilkanhasil penelusuran DFS.
 prosedur PrintDFS (Graph G, adrNode N);
 
-#### a. File .h
+#### a. File graph.h
 ```C++
-kode
+#ifndef GRAPH_H
+#define GRAPH_H
+
+#include <iostream>
+using namespace std;
+
+typedef char infoGraph;
+typedef struct ElmNode *adrNode;
+typedef struct ElmEdge *adrEdge;
+
+struct ElmNode {
+    infoGraph info;
+    int visited;
+    adrEdge firstEdge;
+    adrNode Next;
+};
+
+struct ElmEdge {
+    adrNode Node;
+    adrEdge Next;
+};
+
+struct Graph {
+    adrNode first;
+};
+
+typedef struct ElmAntri *adrAntri;
+
+struct ElmAntri {
+    adrNode info;
+    adrAntri Next;
+};
+
+struct Stack {
+    adrAntri Top;
+};
+
+void CreateGraph(Graph &G);
+void InsertNode(Graph &G, infoGraph X);
+adrNode FindNode(Graph G, infoGraph X);
+void InsertEdge(adrNode dari, adrNode ke);
+void ConnectNode(adrNode N1, adrNode N2);
+void PrintInfoGraph(Graph G);
+
+void CreateStack(Stack &S);
+bool StackKosong(Stack S);
+void Push(Stack &S, adrNode x);
+adrNode Pop(Stack &S);
+void PrintDFS(Graph G, adrNode N);
+
+#endif
 ```
-#### b. File .cpp
+#### b. File graph.cpp
 ```C++
-kode
+#include "graph.h"
+
+void CreateGraph(Graph &G) {
+    G.first = NULL;
+}
+
+void InsertNode(Graph &G, infoGraph X) {
+    adrNode P = new ElmNode;
+    P->info = X;
+    P->visited = 0;
+    P->firstEdge = NULL;
+    P->Next = NULL;
+    if (G.first == NULL) {
+        G.first = P;
+    } else {
+        adrNode Q = G.first;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = P;
+    }
+}
+
+adrNode FindNode(Graph G, infoGraph X) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        if (P->info == X) {
+            return P;
+        }
+        P = P->Next;
+    }
+    return NULL;
+}
+
+void InsertEdge(adrNode dari, adrNode ke) {
+    adrEdge E = new ElmEdge;
+    E->Node = ke;
+    E->Next = NULL;
+    if (dari->firstEdge == NULL) {
+        dari->firstEdge = E;
+    } else {
+        adrEdge Q = dari->firstEdge;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = E;
+    }
+}
+
+void ConnectNode(adrNode N1, adrNode N2) {
+    if (N1 == NULL || N2 == NULL) {
+        return;
+    }
+    InsertEdge(N1, N2);
+    InsertEdge(N2, N1);
+}
+
+void PrintInfoGraph(Graph G) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        cout << "Node " << P->info << " terhubung ke:";
+        adrEdge E = P->firstEdge;
+        while (E != NULL) {
+            cout << " " << E->Node->info;
+            E = E->Next;
+        }
+        cout << endl;
+        P = P->Next;
+    }
+}
+
+void CreateStack(Stack &S) {
+    S.Top = NULL;
+}
+
+bool StackKosong(Stack S) {
+    return S.Top == NULL;
+}
+
+void Push(Stack &S, adrNode x) {
+    adrAntri P = new ElmAntri;
+    P->info = x;
+    P->Next = S.Top;
+    S.Top = P;
+}
+
+adrNode Pop(Stack &S) {
+    adrAntri P = S.Top;
+    adrNode x = P->info;
+    S.Top = P->Next;
+    delete P;
+    return x;
+}
+
+void PrintDFS(Graph G, adrNode N) {
+    if (N == NULL) {
+        return;
+    }
+    adrNode P = G.first;
+    while (P != NULL) {
+        P->visited = 0;
+        P = P->Next;
+    }
+
+    Stack S, T;
+    CreateStack(S);
+    Push(S, N);
+    cout << "DFS :";
+    while (!StackKosong(S)) {
+        adrNode X = Pop(S);
+        if (X->visited == 0) {
+            X->visited = 1;
+            cout << " " << X->info;
+            CreateStack(T);
+            adrEdge E = X->firstEdge;
+            while (E != NULL) {
+                if (E->Node->visited == 0) {
+                    Push(T, E->Node);
+                }
+                E = E->Next;
+            }
+            while (!StackKosong(T)) {
+                Push(S, Pop(T));
+            }
+        }
+    }
+    cout << endl;
+}
 ```
 #### c. File main.cpp
 ```C++
-kode
+#include "graph.h"
+
+int main() {
+    Graph G;
+    CreateGraph(G);
+
+    for (char c = 'A'; c <= 'H'; c++) {
+        InsertNode(G, c);
+    }
+
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'B'));
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'C'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'D'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'E'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'F'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'G'));
+    ConnectNode(FindNode(G, 'D'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'E'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'F'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'G'), FindNode(G, 'H'));
+
+    PrintInfoGraph(G);
+
+    PrintDFS(G, FindNode(G, 'A'));
+    return 0;
+}
 ```
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2]()
+![Screenshot Output Unguided 2](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-14/Screenshot_Output/Output-Unguided-2.png?raw=true)
 
-penjelasan
+Pada soal ini ditambahkan `PrintDFS` beserta ADT stack buatan sendiri `Stack`, `CreateStack`, `StackKosong`, `Push`, dan `Pop` yang elemennya berisi alamat node. `PrintDFS` mereset visited semua node, lalu memasukkan node awal ke stack. Selama stack tidak kosong, satu node di-Pop, dan jika belum dikunjungi, node itu ditandai visited dan dicetak, lalu tetangganya yang belum dikunjungi dimasukkan ke stack. Stack bersifat LIFO, jadi tetangga dimasukkan lewat stack bantu T supaya urutannya terbalik, dan tetangga pertama pada list edge yang keluar lebih dulu. Dengan begitu hasilnya A B D H E F C G, sama dengan contoh di modul.
 
 ### 3. Buatlah prosedur untuk menampilkanhasil penelusuran DFS.
 prosedur PrintBFS (Graph G, adrNode N);
-#### a. File .h
+#### a. File graph.h
 ```C++
-kode
+#ifndef GRAPH_H
+#define GRAPH_H
+
+#include <iostream>
+using namespace std;
+
+typedef char infoGraph;
+typedef struct ElmNode *adrNode;
+typedef struct ElmEdge *adrEdge;
+
+struct ElmNode {
+    infoGraph info;
+    int visited;
+    adrEdge firstEdge;
+    adrNode Next;
+};
+
+struct ElmEdge {
+    adrNode Node;
+    adrEdge Next;
+};
+
+struct Graph {
+    adrNode first;
+};
+
+typedef struct ElmAntri *adrAntri;
+
+struct ElmAntri {
+    adrNode info;
+    adrAntri Next;
+};
+
+struct Stack {
+    adrAntri Top;
+};
+
+struct Queue {
+    adrAntri Head;
+    adrAntri Tail;
+};
+
+void CreateGraph(Graph &G);
+void InsertNode(Graph &G, infoGraph X);
+adrNode FindNode(Graph G, infoGraph X);
+void InsertEdge(adrNode dari, adrNode ke);
+void ConnectNode(adrNode N1, adrNode N2);
+void PrintInfoGraph(Graph G);
+
+void CreateStack(Stack &S);
+bool StackKosong(Stack S);
+void Push(Stack &S, adrNode x);
+adrNode Pop(Stack &S);
+void PrintDFS(Graph G, adrNode N);
+
+void CreateQueue(Queue &Q);
+bool QueueKosong(Queue Q);
+void Enqueue(Queue &Q, adrNode x);
+adrNode Dequeue(Queue &Q);
+void PrintBFS(Graph G, adrNode N);
+
+#endif
 ```
-#### b. File .cpp
+#### b. File graph.cpp
 ```C++
-kode
+#include "graph.h"
+
+void CreateGraph(Graph &G) {
+    G.first = NULL;
+}
+
+void InsertNode(Graph &G, infoGraph X) {
+    adrNode P = new ElmNode;
+    P->info = X;
+    P->visited = 0;
+    P->firstEdge = NULL;
+    P->Next = NULL;
+    if (G.first == NULL) {
+        G.first = P;
+    } else {
+        adrNode Q = G.first;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = P;
+    }
+}
+
+adrNode FindNode(Graph G, infoGraph X) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        if (P->info == X) {
+            return P;
+        }
+        P = P->Next;
+    }
+    return NULL;
+}
+
+void InsertEdge(adrNode dari, adrNode ke) {
+    adrEdge E = new ElmEdge;
+    E->Node = ke;
+    E->Next = NULL;
+    if (dari->firstEdge == NULL) {
+        dari->firstEdge = E;
+    } else {
+        adrEdge Q = dari->firstEdge;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = E;
+    }
+}
+
+void ConnectNode(adrNode N1, adrNode N2) {
+    if (N1 == NULL || N2 == NULL) {
+        return;
+    }
+    InsertEdge(N1, N2);
+    InsertEdge(N2, N1);
+}
+
+void PrintInfoGraph(Graph G) {
+    adrNode P = G.first;
+    while (P != NULL) {
+        cout << "Node " << P->info << " terhubung ke:";
+        adrEdge E = P->firstEdge;
+        while (E != NULL) {
+            cout << " " << E->Node->info;
+            E = E->Next;
+        }
+        cout << endl;
+        P = P->Next;
+    }
+}
+
+void CreateStack(Stack &S) {
+    S.Top = NULL;
+}
+
+bool StackKosong(Stack S) {
+    return S.Top == NULL;
+}
+
+void Push(Stack &S, adrNode x) {
+    adrAntri P = new ElmAntri;
+    P->info = x;
+    P->Next = S.Top;
+    S.Top = P;
+}
+
+adrNode Pop(Stack &S) {
+    adrAntri P = S.Top;
+    adrNode x = P->info;
+    S.Top = P->Next;
+    delete P;
+    return x;
+}
+
+void PrintDFS(Graph G, adrNode N) {
+    if (N == NULL) {
+        return;
+    }
+    adrNode P = G.first;
+    while (P != NULL) {
+        P->visited = 0;
+        P = P->Next;
+    }
+
+    Stack S, T;
+    CreateStack(S);
+    Push(S, N);
+    cout << "DFS :";
+    while (!StackKosong(S)) {
+        adrNode X = Pop(S);
+        if (X->visited == 0) {
+            X->visited = 1;
+            cout << " " << X->info;
+            CreateStack(T);
+            adrEdge E = X->firstEdge;
+            while (E != NULL) {
+                if (E->Node->visited == 0) {
+                    Push(T, E->Node);
+                }
+                E = E->Next;
+            }
+            while (!StackKosong(T)) {
+                Push(S, Pop(T));
+            }
+        }
+    }
+    cout << endl;
+}
+
+void CreateQueue(Queue &Q) {
+    Q.Head = NULL;
+    Q.Tail = NULL;
+}
+
+bool QueueKosong(Queue Q) {
+    return Q.Head == NULL;
+}
+
+void Enqueue(Queue &Q, adrNode x) {
+    adrAntri P = new ElmAntri;
+    P->info = x;
+    P->Next = NULL;
+    if (Q.Head == NULL) {
+        Q.Head = P;
+    } else {
+        Q.Tail->Next = P;
+    }
+    Q.Tail = P;
+}
+
+adrNode Dequeue(Queue &Q) {
+    adrAntri P = Q.Head;
+    adrNode x = P->info;
+    Q.Head = P->Next;
+    if (Q.Head == NULL) {
+        Q.Tail = NULL;
+    }
+    delete P;
+    return x;
+}
+
+void PrintBFS(Graph G, adrNode N) {
+    if (N == NULL) {
+        return;
+    }
+    adrNode P = G.first;
+    while (P != NULL) {
+        P->visited = 0;
+        P = P->Next;
+    }
+
+    Queue Q;
+    CreateQueue(Q);
+    N->visited = 1;
+    Enqueue(Q, N);
+    cout << "BFS :";
+    while (!QueueKosong(Q)) {
+        adrNode X = Dequeue(Q);
+        cout << " " << X->info;
+        adrEdge E = X->firstEdge;
+        while (E != NULL) {
+            if (E->Node->visited == 0) {
+                E->Node->visited = 1;
+                Enqueue(Q, E->Node);
+            }
+            E = E->Next;
+        }
+    }
+    cout << endl;
+}
 ```
 #### c. File main.cpp
 ```C++
-kode
+#include "graph.h"
+
+int main() {
+    Graph G;
+    CreateGraph(G);
+
+    for (char c = 'A'; c <= 'H'; c++) {
+        InsertNode(G, c);
+    }
+
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'B'));
+    ConnectNode(FindNode(G, 'A'), FindNode(G, 'C'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'D'));
+    ConnectNode(FindNode(G, 'B'), FindNode(G, 'E'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'F'));
+    ConnectNode(FindNode(G, 'C'), FindNode(G, 'G'));
+    ConnectNode(FindNode(G, 'D'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'E'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'F'), FindNode(G, 'H'));
+    ConnectNode(FindNode(G, 'G'), FindNode(G, 'H'));
+
+    PrintInfoGraph(G);
+
+    PrintDFS(G, FindNode(G, 'A'));
+
+    PrintBFS(G, FindNode(G, 'A'));
+    return 0;
+}
 ```
 ### Output Unguided 3 :
 
 ##### Output 1
-![Screenshot Output Unguided 3]()
+![Screenshot Output Unguided 3](https://github.com/sarahmaulidya/109082530023_Sarah-Maulidya-Natasyah_Struktur-Data/blob/main/Modul-14/Screenshot_Output/Output-Unguided-3.png?raw=true)
 
-penjelasan
+Pada soal ini ditambahkan `PrintBFS` beserta ADT queue buatan sendiri `Queue`, `CreateQueue`, `QueueKosong`, `Enqueue`, dan `Dequeue`. `PrintBFS` mereset visited, menandai node awal, lalu memasukkannya ke queue. Selama queue tidak kosong, satu node di-Dequeue dan dicetak, kemudian semua tetangganya yang belum dikunjungi ditandai `visited` dan di-Enqueue. Queue bersifat FIFO, jadi node dikunjungi level demi level dan hasilnya A B C D E F G H, sama dengan contoh di modul. Node ditandai visited saat dimasukkan ke queue (bukan saat diambil), supaya tidak masuk queue dua kali.
 
 ## Kesimpulan
-kesimpulan
+Dari praktikum ini dapat disimpulkan bahwa graph adalah struktur data yang terdiri dari node dan edge yang menghubungkan antar node. Pada praktikum ini graph direpresentasikan dengan multi linked list, yaitu list node yang masing-masing punya list edge ke node tetangganya. Pada graph tidak berarah, `ConnectNode` harus membuat edge di kedua node supaya hubungannya berlaku dua arah. Penelusuran graph dapat dilakukan dengan BFS dan DFS yang sama-sama memakai `visited` agar node tidak dikunjungi dua kali. BFS memakai queue (FIFO) sehingga node dikunjungi level demi level, sedangkan DFS memakai stack (LIFO) sehingga satu cabang ditelusuri sedalam mungkin dulu.
 
 ## Referensi
 [1] Informatics Lab, "Modul 14: Graph," in Modul Praktikum Struktur Data. Bandung, Indonesia: Fakultas Informatika, Telkom University, n.d., pp. 102-111.
